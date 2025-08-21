@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Square Numbers Sum</title>
+    <link rel="stylesheet" href="./css/12.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sum of Squares</h1>
+        <div class="output" id="result"></div>
+    </div>
+
+    <script>
+        let output = "";
+        let sum = 0;
+
+        for (let i = 1; i <= 10; i++) {
+            let square = i * i;
+            sum += square;
+            output += square;
+            if (i < 10) output += "+";
+        }
+
+        output += " = " + sum;
+        document.getElementById("result").innerText = output;
+    </script>
+</body>
+</html>

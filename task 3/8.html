@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disarium Number List</title>
+    <link rel="stylesheet" href="./css/8.css">
+   
+</head>
+<body>
+
+    <h1> Disarium Number Finder</h1>
+    <div class="container">
+        <p>Enter a number to find all Disarium numbers from 1 to that number:</p>
+        <input type="number" id="limit" placeholder="Enter limit">
+        <br>
+        <button onclick="findDisariumNumbers()">Find</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function isDisarium(num) {
+            let strNum = num.toString();
+            let sum = 0;
+            let pos = 1;
+            let i = 0;
+            while (i < strNum.length) {
+                sum += Math.pow(parseInt(strNum[i]), pos);
+                pos++;
+                i++;
+            }
+            return sum === num;
+        }
+
+        function findDisariumNumbers() {
+            let limit = parseInt(document.getElementById('limit').value);
+            let i = 1;
+            let disariumList = [];
+
+            while (i <= limit) {
+                if (isDisarium(i)) {
+                    disariumList.push(i);
+                }
+                i++;
+            }
+
+            document.getElementById('result').innerHTML =
+                disariumList.length > 0
+                ? " Disarium Numbers: " + disariumList.join(", ")
+                : " No Disarium numbers found in this range.";
+        }
+    </script>
+
+</body>
+</html>

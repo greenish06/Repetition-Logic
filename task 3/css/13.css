@@ -1,0 +1,32 @@
+ body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 30px 50px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        h1 {
+            font-size: 24px;
+            color: #2a5298;
+            margin-bottom: 15px;
+        }
+        pre {
+            font-size: 20px;
+            color: #ff4b5c;
+            font-weight: bold;
+            line-height: 1.5em;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }

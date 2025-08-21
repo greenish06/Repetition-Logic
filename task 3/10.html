@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FizzBuzz with Do-While Loop</title>
+   <link rel="stylesheet" href="./css/10.css">
+</head>
+<body>
+
+    <h1>FizzBuzz - Do While Loop</h1>
+    <div id="output"></div>
+
+    <script>
+        let i = 1;
+        let outputDiv = document.getElementById("output");
+
+        do {
+            let box = document.createElement("div");
+            box.classList.add("box");
+
+            if (i % 3 === 0 && i % 5 === 0) {
+                box.innerText = "FizzBuzz";
+                box.classList.add("fizzbuzz");
+            } else if (i % 3 === 0) {
+                box.innerText = "Fizz";
+                box.classList.add("fizz");
+            } else if (i % 5 === 0) {
+                box.innerText = "Buzz";
+                box.classList.add("buzz");
+            } else {
+                box.innerText = i;
+                box.classList.add("number");
+            }
+
+            outputDiv.appendChild(box);
+            i++;
+        } while (i <= 100);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator</title>
+    <link rel="stylesheet" href="./css/1.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Multiplication Table Generator</h1>
+        
+        <div class="input-group">
+            <label for="number">Enter an integer:</label>
+            <input type="number" id="number" placeholder="Enter a number" step="1">
+        </div>
+        
+        <button onclick="generateTable()">Generate Table</button>
+        <div id="error" class="error"></div>
+        
+        <div id="result">
+            <div class="table-title">Multiplication Table</div>
+            <table class="multiplication-table">
+                <thead>
+                    <tr>
+                        <th>Multiplier</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Table content will be generated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function generateTable() {
+            // Get input value
+            const number = parseInt(document.getElementById('number').value);
+            const tableBody = document.getElementById('table-body');
+            
+            // Hide previous results/errors
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            
+            // Validate input
+            if (isNaN(number)) {
+                showError("Please enter a valid integer");
+                return;
+            }
+            
+            // Clear previous table
+            tableBody.innerHTML = '';
+            
+            // Generate multiplication table using while loop
+            let i = 1;
+            while (i <= 10) {
+                const row = document.createElement('tr');
+                
+                const multiplierCell = document.createElement('td');
+                multiplierCell.textContent = `${number} × ${i}`;
+                
+                const resultCell = document.createElement('td');
+                resultCell.textContent = number * i;
+                
+                row.appendChild(multiplierCell);
+                row.appendChild(resultCell);
+                tableBody.appendChild(row);
+                
+                i++;
+            }
+            
+            // Show result
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

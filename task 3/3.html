@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armstrong Number Finder</title>
+    <link rel="stylesheet" href="./css/3.css">
+
+    <style>
+        :root {
+            --primary: #00b894;
+            --secondary: #0984e3;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --highlight: #fd79a8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            width: 400px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 28px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.2);
+        }
+
+        button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: var(--light);
+            border-radius: 8px;
+            font-size: 16px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .armstrong-number {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            background-color: var(--highlight);
+            color: white;
+            border-radius: 20px;
+            font-weight: 500;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .error {
+            color: #e74c3c;
+            font-weight: 500;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #636e72;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .no-result {
+            color: #636e72;
+            font-style: italic;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Armstrong Number Finder</h1>
+        
+        <div class="input-group">
+            <label for="number">Enter a positive integer:</label>
+            <input type="number" id="number" placeholder="Enter maximum number" min="1">
+        </div>
+        
+        <button onclick="findArmstrongNumbers()">Find Armstrong Numbers</button>
+        <div id="error" class="error"></div>
+        
+        <div id="result">
+            <div id="result-text"></div>
+            <div id="armstrong-numbers"></div>
+            <div class="info">An Armstrong number is a number that is equal to the sum of its own digits each raised to the power of the number of digits.</div>
+        </div>
+    </div>
+
+    <script>
+        function findArmstrongNumbers() {
+            // Get input value
+            const maxNumber = parseInt(document.getElementById('number').value);
+            const resultContainer = document.getElementById('armstrong-numbers');
+            
+            // Hide previous results/errors
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            resultContainer.innerHTML = '';
+            
+            // Validate input
+            if (isNaN(maxNumber) || maxNumber < 1) {
+                showError("Please enter a valid positive integer");
+                return;
+            }
+            
+            // Find Armstrong numbers using while loop
+            let currentNumber = 1;
+            let armstrongNumbers = [];
+            
+            while (currentNumber <= maxNumber) {
+                if (isArmstrongNumber(currentNumber)) {
+                    armstrongNumbers.push(currentNumber);
+                }
+                currentNumber++;
+            }
+            
+            // Display results
+            const resultText = document.getElementById('result-text');
+            if (armstrongNumbers.length > 0) {
+                resultText.innerHTML = `Armstrong numbers up to ${maxNumber}:`;
+                armstrongNumbers.forEach(num => {
+                    const numElement = document.createElement('span');
+                    numElement.className = 'armstrong-number';
+                    numElement.textContent = num;
+                    resultContainer.appendChild(numElement);
+                });
+            } else {
+                resultText.innerHTML = `No Armstrong numbers found up to ${maxNumber}`;
+                resultContainer.innerHTML = '<div class="no-result">Try a higher number (like 153, 370, 371, or 407)</div>';
+            }
+            
+            document.getElementById('result').style.display = 'block';
+        }
+
+        // Helper function to check if a number is Armstrong number
+        function isArmstrongNumber(num) {
+            const digits = String(num).split('');
+            const power = digits.length;
+            let sum = 0;
+            let i = 0;
+            
+            while (i < digits.length) {
+                sum += Math.pow(parseInt(digits[i]), power);
+                i++;
+            }
+            
+            return sum === num;
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

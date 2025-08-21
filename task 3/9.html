@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sum of Integers </title>
+<link rel="stylesheet" href="./css/9.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Sum of Integers Between 0 and 30</h1>
+    <button onclick="calculateSum()">Calculate Sum</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function calculateSum() {
+    let i = 0;
+    let total = 0;
+
+    do {
+        total += i;
+        i++;
+    } while (i <= 30);
+
+    document.getElementById("result").innerHTML = 
+        `The total sum of integers from 0 to 30 is: <span style="color:yellow;">${total}</span>`;
+}
+</script>
+
+</body>
+</html>

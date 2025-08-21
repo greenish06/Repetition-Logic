@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palindrome Number List</title>
+<link rel="stylesheet" href="./css/4.css">
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Palindrome Numbers</h1>
+    <input type="number" id="num" placeholder="Enter a number">
+    <br>
+    <button onclick="findPalindromes()">Find Palindromes</button>
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+function isPalindrome(num) {
+    let str = num.toString();
+    let reversed = str.split('').reverse().join('');
+    return str === reversed;
+}
+
+function findPalindromes() {
+    let limit = parseInt(document.getElementById("num").value);
+    let i = 1;
+    let result = [];
+
+    while (i <= limit) {
+        if (isPalindrome(i)) {
+            result.push(i);
+        }
+        i++;
+    }
+
+    document.getElementById("result").innerHTML = 
+        result.length > 0 ? result.join(", ") : "No palindrome numbers found!";
+}
+</script>
+
+</body>
+</html>

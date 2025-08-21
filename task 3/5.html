@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fibonacci Series using While Loop</title>
+    <link rel="stylesheet" href="./css/5.css">
+   
+</head>
+<body>
+    <div class="container">
+        <h1>Fibonacci Series Calculator</h1>
+        <input type="number" id="num" placeholder="Enter number of terms">
+        <br>
+        <button onclick="generateFibonacci()">Generate</button>
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function generateFibonacci() {
+            let n = parseInt(document.getElementById("num").value);
+            let a = 0, b = 1, i = 0;
+            let series = [];
+
+            while (i < n) {
+                series.push(a);
+                let next = a + b;
+                a = b;
+                b = next;
+                i++;
+            }
+
+            document.getElementById("output").innerHTML = 
+                "Fibonacci Series: " + series.join(", ");
+        }
+    </script>
+</body>
+</html>

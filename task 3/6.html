@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prime Numbers using While Loop</title>
+   <link rel="stylesheet" href="./css/6.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Prime Number Finder</h1>
+        <input type="number" id="num" placeholder="Enter a number">
+        <br>
+        <button onclick="findPrimes()">Find Primes</button>
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function findPrimes() {
+            let n = parseInt(document.getElementById("num").value);
+            let i = 2;
+            let primes = [];
+
+            while (i <= n) {
+                let isPrime = true;
+                let j = 2;
+                while (j <= Math.sqrt(i)) {
+                    if (i % j === 0) {
+                        isPrime = false;
+                        break;
+                    }
+                    j++;
+                }
+                if (isPrime) {
+                    primes.push(i);
+                }
+                i++;
+            }
+
+            if (primes.length === 0) {
+                document.getElementById("output").innerHTML = "No prime numbers found.";
+            } else {
+                document.getElementById("output").innerHTML = 
+                    "Prime Numbers: <br>" + primes.map(num => `<span class='prime-number'>${num}</span>`).join(" ");
+            }
+        }
+    </script>
+</body>
+</html>
